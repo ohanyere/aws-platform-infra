@@ -5,5 +5,5 @@
 crash.log
 *.tfvars
 *.tfplan
-./backend/.terraform
+./bootstrap/.terraform
 ./modules/.terraform
