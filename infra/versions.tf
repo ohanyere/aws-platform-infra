@@ -12,7 +12,7 @@ terraform {
     bucket         = "demo-terraform-eks-ohanyere-state-bucket "
     key            = "terraform.tfstate"
     region         = "us-east-1"
-    use_lockfile = "terraform-eks-ohanyere-state-locks"
+    dynamodb_table = "terraform-eks-ohanyere-state-locks"
     encrypt        = true
   }
 
