@@ -82,25 +82,21 @@ resource "aws_route_table_association" "public" {
 }
 
 resource "aws_eip" "nat" {
-  for_each = aws_subnet.public
-
   domain = "vpc"
 
   tags = merge(local.tags, {
-    Name = "${var.project_name}-eip-${each.key}"
+    Name = "${var.project_name}-nat-eip"
   })
 
   depends_on = [aws_internet_gateway.this]
 }
 
 resource "aws_nat_gateway" "this" {
-  for_each = aws_subnet.public
-
-  allocation_id = aws_eip.nat[each.key].id
-  subnet_id     = each.value.id
+  allocation_id = aws_eip.nat.id
+  subnet_id     = aws_subnet.public[var.availability_zones[0]].id
 
   tags = merge(local.tags, {
-    Name = "${var.project_name}-nat-${each.key}"
+    Name = "${var.project_name}-nat"
   })
 
   depends_on = [aws_internet_gateway.this]
@@ -121,7 +117,7 @@ resource "aws_route" "private_default_route" {
 
   route_table_id         = aws_route_table.private[each.key].id
   destination_cidr_block = "0.0.0.0/0"
-  nat_gateway_id         = aws_nat_gateway.this[each.key].id
+  nat_gateway_id         = aws_nat_gateway.this.id
 }
 
 resource "aws_route_table_association" "private" {
