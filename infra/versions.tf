@@ -9,11 +9,12 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "demo-terraform-eks-ohanyere-state-bucket "
-    key            = "terraform.tfstate"
-    region         = "us-east-1"
-    dynamodb_table = "terraform-eks-ohanyere-state-locks"
-    encrypt        = true
+    bucket       = "demo-terraform-eks-ohanyere-state-bucket"
+    key          = "eks/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+    encrypt      = true
   }
 
 }
+
