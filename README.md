@@ -190,6 +190,6 @@ This project demonstrates:
 
 ---
 
-## 👤 Author
+## 👤 Author : Ohanyere 
 
 Built as part of DevOps / Platform Engineering learning journey.
